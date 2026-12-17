@@ -1,0 +1,29 @@
+Using the existing Peer Comparison CSV files, create a consolidated table named **Overall LAP Market & Peer Comparison** with the following columns:
+
+- Lender Group
+- Live Portfolio Trades
+- POS (₹ Cr)
+- POS Share %
+- Origination Trades
+- Sanctioned Amount (₹ Cr)
+- Sanctioned Share %
+- 90+ DPD POS %
+- 360+ DPD POS %
+
+Include five rows: IDFC, NBFC, HFC, PVT and Overall.
+
+**Calculation logic:**
+- Retain the existing eligible ticket-size filters of ₹50 lakh and above.
+- Use the June 2026 portfolio snapshot.
+- Aggregate origination across July 2025 to June 2026.
+- POS Share % = Lender POS / Overall Market POS.
+- Sanctioned Share % = Lender Sanctioned / Overall Market Sanctioned.
+- 90+ DPD POS % = 90+ Delinquent POS / Total Live POS.
+- 360+ DPD POS % = 360+ Delinquent POS / Total Live POS.
+- Calculate overall delinquency percentages using aggregated amounts, not averages of lender-level percentages.
+- Avoid double counting OFFUS, existing Overall rows and repeated market totals.
+- Use the overall eligible market without any branch distance or serviceability restrictions.
+
+Review the existing CSV structure and use the appropriate columns. Reconcile the output with the existing peer comparison results.
+
+Generate this as Table 1 in a new Business_Opportunity_Summary sheet. Do not modify any existing code, calculations or sheets. Provide a separate executable code block.
