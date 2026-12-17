@@ -1,84 +1,32 @@
-Extend the existing PincodeOpportunity analysis by introducing Dynamic Market Penetration Potential and estimating incremental business opportunities.
+Create a separate experimental sheet named Dynamic_Penetration_Analysis using the existing PincodeOpportunity dataframe.
 
-The existing 3.1% portfolio share and 2.1% origination share benchmarks are reference points for penetration classification, not fixed business targets. A pincode already performing above these benchmarks may still have significant growth potential.
+The existing 3.1% portfolio and 2.1% origination benchmarks should remain unchanged as penetration reference points, not fixed business targets.
 
-**1. Comparable Market Analysis**
+Calculate comparable market share P50, P75 and P90 using state-wise relative market size and suitable risk and data reliability criteria, independently for portfolio and origination.
 
-Identify comparable pincodes using:
+Create two tables:
+
+Table 1 – Reference Analysis:
 - State.
-- Relative portfolio and origination market size, separately.
-- Relative market risk.
-- IDFC delinquency versus market delinquency.
-- Portfolio and origination trade-count reliability.
-- Distance from the nearest active branch.
+- Relative market size.
+- Eligible reference PIN count.
+- Weighted IDFC market share.
+- IDFC market share P50, P75 and P90.
+- Reference sample reliability flag.
 
-Do not use tier-wise mapping, as it has already been removed.
+Table 2 – Pincode-level Dynamic Potential:
+- Customer PIN and nearest branch PIN.
+- State and distance.
+- Overall POS and sanctioned amount.
+- Existing IDFC shares.
+- Relative market size and risk.
+- Dynamic penetration targets.
+- Incremental POS and annual sanctioned potential under P50, P75 and P90 scenarios.
 
-**2. Dynamic Penetration Targets**
+Keep the 10 km primary growth and 10–15 km selective expansion framework.
 
-Calculate P50, P75 and P90 of observed IDFC portfolio and origination market shares within suitable comparable market groups.
+Add this as a separate code block after the existing PincodeOpportunity calculation. Do not modify any existing dataframe, calculation, benchmark or sheet.
 
-Use these as indicative penetration scenarios:
-- P50: Conservative.
-- P75: Moderate.
-- P90: Aspirational.
+Flag insufficient reference samples and unreliable penetration observations.
 
-Ensure sufficient reference observations and check for extreme market shares driven by small denominators. Where the comparable population is insufficient, propose a broader reference group and flag it.
-
-Exclude the target pincode itself from its reference population wherever feasible.
-
-**3. Incremental Business Potential**
-
-Calculate independently:
-
-Incremental POS Potential = MAX(0, Overall Market POS × Dynamic Portfolio Target Share − Current IDFC POS).
-
-Incremental Annual Sanction Potential = MAX(0, Overall Market Sanctioned × Dynamic Origination Target Share − Current IDFC Sanctioned).
-
-Calculate these for P50, P75 and P90 scenarios.
-
-Retain absolute market amounts and existing benchmark gaps. Do not restrict growth potential only to below-benchmark pincodes.
-
-**4. Business Eligibility**
-
-Prioritise pincodes based on:
-
-- Large or Very Large relative market size.
-- Favourable market risk.
-- IDFC delinquency lower than or equal to market delinquency, or no existing IDFC exposure.
-- Sufficient risk evidence.
-- Distance within 10 km for primary growth.
-- Distance above 10 km and up to 15 km for selective expansion.
-
-Pincodes with high market risk, elevated IDFC delinquency or unreliable risk observations should be flagged for review rather than automatically included in recommended business potential.
-
-Retain beyond-15-km markets for reference, but exclude them from routine growth recommendations.
-
-**5. Final Consolidated Output**
-
-Generate a business opportunity summary with:
-
-- Business recommendation.
-- Unique customer PIN count.
-- Unique branch PIN count.
-- Overall market POS and sanctioned amount.
-- Current IDFC POS and sanctioned amount.
-- Current weighted IDFC market shares.
-- Incremental potential at existing benchmarks.
-- Incremental potential under P50, P75 and P90 dynamic penetration scenarios.
-
-Separately quantify:
-- Growth in underpenetrated markets.
-- Further penetration in above-benchmark markets.
-- New penetration in zero-IDFC-presence markets.
-- Selective serviceability expansion from 10 to 15 km.
-
-Ensure categories are mutually exclusive within each portfolio or origination summary to avoid double counting.
-
-**6. Implementation**
-
-Before implementing, explain the proposed comparable-market grouping, sample-size requirements, percentile methodology and fallback logic.
-
-First generate a reference distribution and sample output for review. Do not modify existing opportunity classifications, risk percentiles, source filters, branch mapping or other sheets.
-
-Treat dynamic penetration targets as indicative analytical scenarios, not guaranteed business forecasts.
+Provide executable code so I can run it and review the actual Excel output before integrating it into the final business summary.
