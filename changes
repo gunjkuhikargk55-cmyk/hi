@@ -27,3 +27,5 @@ Include five rows: IDFC, NBFC, HFC, PVT and Overall.
 Review the existing CSV structure and use the appropriate columns. Reconcile the output with the existing peer comparison results.
 
 Generate this as Table 1 in a new Business_Opportunity_Summary sheet. Do not modify any existing code, calculations or sheets. Provide a separate executable code block.
+=SUM($B$2:B2)/SUM($B$2:$B$7)
+=SUM($C$2:C2)/SUM($C$2:$C$7)
