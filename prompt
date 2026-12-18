@@ -1,32 +1,231 @@
-Create a separate experimental sheet named Dynamic_Penetration_Analysis using the existing PincodeOpportunity dataframe.
+Enhance the existing Business_Opportunity_Final analysis
+without modifying existing calculations or outputs.
 
-The existing 3.1% portfolio and 2.1% origination benchmarks should remain unchanged as penetration reference points, not fixed business targets.
+Create one additional Excel sheet named
+Business_Opportunity_Pivot.
 
-Calculate comparable market share P50, P75 and P90 using state-wise relative market size and suitable risk and data reliability criteria, independently for portfolio and origination.
+The objective is to provide an interactive business
+exploration dashboard and derive data-driven monetary
+thresholds for prioritising customer pincodes.
 
-Create two tables:
+1. PIVOT SOURCE DATA
 
-Table 1 – Reference Analysis:
-- State.
-- Relative market size.
-- Eligible reference PIN count.
-- Weighted IDFC market share.
-- IDFC market share P50, P75 and P90.
-- Reference sample reliability flag.
+Create a structured Excel source table using the final
+customer-pincode-level analytical dataframe.
 
-Table 2 – Pincode-level Dynamic Potential:
-- Customer PIN and nearest branch PIN.
-- State and distance.
-- Overall POS and sanctioned amount.
-- Existing IDFC shares.
-- Relative market size and risk.
-- Dynamic penetration targets.
-- Incremental POS and annual sanctioned potential under P50, P75 and P90 scenarios.
+Ensure one unique record per customer PIN.
 
-Keep the 10 km primary growth and 10–15 km selective expansion framework.
+Retain all geography, market exposure, IDFC penetration,
+competitor information, relative market size, relative
+risk, delinquency, business recommendation and dynamic
+business potential columns.
 
-Add this as a separate code block after the existing PincodeOpportunity calculation. Do not modify any existing dataframe, calculation, benchmark or sheet.
+Include all mapped pincodes with their final
+recommendations so that shortlisted and excluded
+locations can both be explored.
 
-Flag insufficient reference samples and unreliable penetration observations.
+2. CREATE NATIVE EXCEL PIVOTTABLES
 
-Provide executable code so I can run it and review the actual Excel output before integrating it into the final business summary.
+Create three interactive Excel PivotTables using a common
+source and shared PivotCache or Excel Data Model.
+
+Pivot 1 – Geographical Business Opportunity
+
+Row hierarchy:
+State > District > Nearest Branch PIN > Customer PIN.
+
+Allow expand/collapse down to individual customer PINs.
+
+Values:
+- Unique Customer PIN Count
+- Unique Branch PIN Count
+- Overall POS
+- Overall Annual Sanctioned
+- IDFC POS
+- IDFC Annual Sanctioned
+- Weighted IDFC POS Share
+- Weighted IDFC Sanctioned Share
+- Market 90+ DPD POS %
+- IDFC 90+ DPD POS %
+- P50 Incremental Sanction Potential
+- P75 Incremental Sanction Potential
+- P90 Incremental Sanction Potential
+
+Pivot 2 – Business Recommendation
+
+Rows:
+Final Business Recommendation > State > District >
+Nearest Branch PIN > Customer PIN.
+
+Values:
+PIN count, branch count, market POS, market sanctioned,
+IDFC sanctioned and incremental P50/P75/P90 potential.
+
+Pivot 3 – Competitor and Risk Assessment
+
+Rows:
+Dominant Origination Peer > Combined Risk Category >
+State > Customer PIN.
+
+Values:
+PIN count, overall sanctioned, IDFC sanctioned,
+market DPD, IDFC DPD, IDFC 90–359 DPD and incremental
+P75 business potential.
+
+Use weighted calculations for all penetration and
+delinquency measures. Never average individual PIN
+percentages.
+
+3. COMMON INTERACTIVE SLICERS
+
+Connect the following slicers to all applicable
+PivotTables:
+
+- State
+- District
+- Nearest Branch PIN
+- Distance Band
+- Opportunity Segment
+- Relative Portfolio Market Size
+- Relative Origination Market Size
+- Relative Market Risk
+- Combined Risk Category
+- Zero IDFC Presence Flag
+- Dominant Origination Peer
+- Final Business Recommendation
+- Incremental Business Potential Bucket
+
+Use native Excel PivotTables and slicers wherever
+supported by the existing execution environment.
+
+Do not substitute static aggregated tables and label
+them as interactive PivotTables.
+
+If native PivotTables or slicers cannot be generated
+using the current Python/Excel framework, create a
+ready-to-use structured Excel source table and provide
+the exact manual Excel PivotTable configuration steps.
+
+4. DATA-DRIVEN BUSINESS POTENTIAL THRESHOLD
+
+Using the existing shortlisted opportunity population
+of approximately 487 PINs, calculate the actual
+distribution of positive, reliable incremental annual
+sanction potential under the dynamic P75 scenario.
+
+Calculate:
+
+- Minimum
+- P10
+- P25
+- P50
+- P75
+- P80
+- P90
+- P95
+- Maximum
+- Mean
+
+Display the actual monetary thresholds in ₹ Cr.
+
+Create an additional column called
+Incremental Business Potential Bucket.
+
+Classify using the national distribution of shortlisted
+incremental business potential:
+
+- Up to P25: Low
+- Above P25 to P50: Moderate
+- Above P50 to P75: High
+- Above P75 to P90: Very High
+- Above P90: Exceptional
+
+Handle tied values consistently.
+
+Keep zero potential, missing potential, unreliable
+targets and excluded markets separately classified.
+
+Do not introduce arbitrary fixed monetary thresholds.
+
+These thresholds must be calculated on incremental
+sanction potential, not on market POS, market sanctioned
+or IDFC market share.
+
+5. CUMULATIVE BUSINESS OPPORTUNITY CONCENTRATION
+
+Rank all eligible shortlisted PINs in descending order
+of reliable incremental sanctioned potential under P75.
+
+Create a consolidated table containing:
+
+- Top 10 PINs
+- Top 20 PINs
+- Top 50 PINs
+- Top 100 PINs
+- Top 150 PINs
+- Top 200 PINs
+- All eligible shortlisted PINs
+
+For each group calculate:
+
+- Unique PIN count
+- Unique branch PIN count
+- Number of states and districts
+- Overall market POS
+- Overall market sanctioned
+- Existing IDFC sanctioned
+- Incremental P50 potential
+- Incremental P75 potential
+- Incremental P90 potential
+- Cumulative percentage of total P75 potential
+- Minimum P75 potential per PIN within the group
+- Number of low-risk and moderate-risk PINs
+- Number of zero IDFC presence PINs
+
+Use a consistent eligible population for all ranking
+groups.
+
+6. BUSINESS THRESHOLD RECOMMENDATION
+
+Calculate the minimum number of customer PINs required
+to capture the following percentages of total eligible
+incremental P75 business potential:
+
+25%, 50%, 60%, 70%, 75%, 80% and 90%.
+
+For each coverage level provide:
+
+- Minimum number of PINs required.
+- Number of unique branches.
+- Lowest incremental sanction potential among the
+  selected PINs.
+- Total incremental business potential.
+- Existing market sanctioned.
+- Weighted market and IDFC delinquency.
+- Low-risk and moderate-risk contribution.
+- Within 10 km and 10–15 km breakdown.
+
+Generate separate results for favourable-risk-only
+opportunities and the broader shortlist that includes
+moderate-risk opportunities.
+
+Create a cumulative opportunity concentration chart
+showing ranked PIN count against cumulative business
+potential percentage.
+
+Do not hardcode a recommended minimum rupee amount.
+
+Show the actual coverage versus resource concentration
+trade-off so management can decide which threshold
+is commercially feasible.
+
+7. VALIDATION
+
+Reconcile all PIN counts and potential values with
+Business_Opportunity_Final.
+
+Do not change any existing sheet, risk calculation,
+dynamic penetration methodology or benchmark.
+
+Create a versioned output workbook and provide the
+executable code.
