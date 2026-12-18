@@ -1,31 +1,1219 @@
-Using the existing Peer Comparison CSV files, create a consolidated table named **Overall LAP Market & Peer Comparison** with the following columns:
+I want to create the final consolidated business deliverable for the LAP Pincode Market Potential and Serviceability Analysis, which will be presented to the senior management, business and policy teams.
 
-- Lender Group
-- Live Portfolio Trades
-- POS (₹ Cr)
-- POS Share %
-- Origination Trades
-- Sanctioned Amount (₹ Cr)
-- Sanctioned Share %
+The existing analysis is already completed, including peer comparison, geographical coverage, branch mapping, serviceability, portfolio and origination analysis, state-wise relative market size, relative risk percentiles and dynamic market penetration analysis.
+
+I have already prepared the following two tables in my final overview:
+
+Table 1 – Overall LAP Market Position and Peer Comparison.
+Table 2 – Distance-wise Market Coverage, Serviceability and Delinquency Analysis.
+
+Now create ONE NEW EXCEL SHEET named "Business_Opportunity_Final" containing exactly TWO additional consolidated business-ready tables:
+
+Table 3 – State-wise Risk-Adjusted Market and Penetration Opportunity.
+
+Table 4 – Consolidated Business Opportunity, Risk Assessment and Incremental Business Potential.
+
+The objective is to provide actionable business conclusions with actual calculated numbers, rather than additional descriptive or technical analysis.
+
+The output should be presentation-ready so that I can directly copy these two tables into my final management summary without manually modifying the output.
+
+==================================================
+1. EXISTING DATA SOURCES
+==================================================
+
+Review the existing notebook, dataframes, calculations and Excel outputs before implementing anything.
+
+Use the existing relevant dataframes behind:
+
+- Insights
+- Serviceability_Insights
+- ActiveBranchCoverage
+- BranchPincodeShare
+- BranchPincodePotential
+- BranchCustomerPortfolio
+- BranchCustomerOrigination
+- Bucket_Summary
+- Revised PincodeOpportunity
+- State-wise percentile reference analysis
+- Dynamic_Penetration_Analysis, wherever available
+- Existing peer comparison data
+
+Use the existing dataframe and column names after inspecting the code. Do not assume or invent source columns.
+
+Do not modify or rebuild any existing sheet, source dataframe, benchmark or calculation.
+
+Create a separate executable code section for the new analysis.
+
+Do not reintroduce tier-wise mapping or any dependency on tier classifications, as tier-wise mapping has already been removed.
+
+Retain the existing eligible LAP ticket-size population of ₹50 lakh and above, portfolio snapshot, origination observation period, lender definitions, nearest active branch mapping and geographical allocation methodology.
+
+Use the same market universe consistently within the new tables.
+
+==================================================
+2. BASE POPULATION AND DATA VALIDATION
+==================================================
+
+Create a consolidated customer-pincode-level analytical dataframe with one unique record per customer pincode.
+
+Retain the following information wherever available:
+
+- Customer PIN
+- Nearest active LAP branch PIN
+- State
+- City
+- District
+- Distance in kilometres
+- Distance band
+- Overall portfolio trades
+- Overall live POS
+- Overall origination trades
+- Overall sanctioned amount
+- IDFC portfolio trades
+- IDFC live POS
+- IDFC origination trades
+- IDFC sanctioned amount
+- IDFC POS share
+- IDFC sanctioned share
+- Portfolio benchmark gap
+- Origination benchmark gap
+- Opportunity segment
+- State-wise relative portfolio market size
+- State-wise relative origination market size
+- State-wise market size percentiles
+- Relative market risk
+- Market and IDFC 90+ DPD
+- Market and IDFC 360+ DPD
+- Market and IDFC 90–359 DPD
+- Market and IDFC delinquent trade counts and POS
+- IDFC versus Market DPD gap
+- Market trade-count reliability flag
+- IDFC trade-count reliability flag
+- State sample reliability flag
+- NBFC, HFC and PVT portfolio and origination information
+- Dominant portfolio competitor
+- Dominant origination competitor
+- Dynamic penetration reference shares and incremental potential, wherever available
+
+Ensure a customer pincode is assigned to only one nearest active branch.
+
+Avoid duplicate observations when joining portfolio, origination, competitor, risk and dynamic penetration data.
+
+Do not join multiple cumulative radius records directly to the customer-pincode base.
+
+Reconcile total PIN counts, POS, sanctioned amounts and trade counts with the existing PincodeOpportunity and serviceability outputs.
+
+Do not fabricate unavailable information.
+
+==================================================
+3. SERVICEABILITY AND DISTANCE LOGIC
+==================================================
+
+The original analysis covers a maximum radius of 100 km for market exploration.
+
+However, based on the existing serviceability analysis, the primary business focus is within 10 km, with selective expansion between 10 and 15 km.
+
+Use the following mutually exclusive business distance categories:
+
+A. Existing Branch Catchment:
+Distance greater than or equal to 0 and up to 10 km.
+
+B. Selective Serviceability Expansion:
+Distance greater than 10 km and up to 15 km.
+
+C. Beyond Primary Serviceability:
+Distance greater than 15 km and up to 100 km.
+
+Retain the original six distance bands in the backend:
+
+- 0–2 km
+- Above 2–5 km
+- Above 5–10 km
+- Above 10–15 km
+- Above 15–50 km
+- Above 50–100 km
+
+Do not include pincodes beyond 15 km in the primary recommended business potential.
+
+Retain these pincodes for overall market coverage, risk assessment and separate reporting.
+
+Treat the 10 km and 15 km limits as proposed analytical serviceability boundaries, not approved lending policy.
+
+==================================================
+4. MARKET SIZE AND PENETRATION LOGIC
+==================================================
+
+Retain the existing national reference benchmarks:
+
+- Portfolio POS share benchmark: 3.1%.
+- Origination sanctioned share benchmark: 2.1%.
+
+Use the existing precise benchmark values from code if more precise values are already available.
+
+These benchmarks are for penetration assessment and must not be treated as fixed maximum business targets.
+
+Retain the existing state-wise percentile classification for portfolio market size and origination market size independently.
+
+- Small
+- Medium
+- Large
+- Very Large
+
+Do not introduce arbitrary absolute market thresholds such as ₹5 Cr.
+
+For business prioritisation:
+
+High Market Potential:
+Large or Very Large relative market size.
+
+Lower Market Potential:
+Small or Medium relative market size.
+
+Use relative origination market size as the primary market-size measure for incremental sanctioned business potential.
+
+Use relative portfolio market size for existing portfolio penetration and potential portfolio acquisition assessment.
+
+Retain both absolute market amounts and relative market size classifications.
+
+Do not assume all relatively large markets have equal absolute commercial potential across states.
+
+For national prioritisation, rank using absolute eligible incremental business potential.
+
+==================================================
+5. IDFC PRESENCE AND PENETRATION CLASSIFICATION
+==================================================
+
+Create separate flags for:
+
+A. Zero IDFC Presence:
+Observed overall market activity exists, but both IDFC portfolio POS and IDFC sanctioned amount are zero.
+
+B. Zero IDFC Portfolio Presence:
+Overall POS is positive but IDFC POS is zero.
+
+C. Zero IDFC Origination Presence:
+Overall sanctioned amount is positive but IDFC sanctioned amount is zero.
+
+D. Underpenetrated Market:
+IDFC portfolio and origination shares are below their respective benchmarks, wherever both measures are valid.
+
+E. Acquisition Improvement:
+IDFC portfolio share is at or above benchmark, but recent origination share is below benchmark.
+
+F. Growing Market:
+IDFC portfolio share is below benchmark, but origination share is at or above benchmark.
+
+G. Strong Existing Market:
+IDFC portfolio and origination shares are at or above their respective benchmarks.
+
+H. Portfolio Only:
+Overall POS is positive and overall sanctioned amount is zero.
+
+I. Origination Only:
+Overall POS is zero and overall sanctioned amount is positive.
+
+J. No Observed Market:
+Both overall POS and overall sanctioned amount are zero.
+
+K. Insufficient Data:
+Genuinely missing, invalid or inconsistent market observations.
+
+Retain the existing opportunity classifications wherever already implemented.
+
+Do not consider No Observed Market pincodes as zero-presence business opportunities.
+
+Do not replace missing IDFC data with zero unless absence of IDFC exposure is confirmed by the source logic.
+
+==================================================
+6. COMBINED MARKET AND IDFC RISK ASSESSMENT
+==================================================
+
+Risk assessment must consider BOTH geographical market risk and IDFC-specific portfolio performance.
+
+6.1 Relative Market Risk
+
+Retain the existing state-wise Market 90+ DPD percentile-based classification:
+
+- Relative Low Risk
+- Relative Moderate Risk
+- Relative High Risk
+
+Use the existing P20, P50 and P80 reference calculations and classification rules.
+
+Do not introduce a different percentile methodology or modify existing thresholds without reporting the change.
+
+6.2 IDFC-Specific Risk
+
+Compare IDFC 90+ DPD POS percentage with the corresponding overall market 90+ DPD POS percentage for the same customer pincode.
+
+Calculate:
+
+IDFC Risk Gap in percentage points =
+IDFC 90+ DPD POS % – Market 90+ DPD POS %.
+
+Create the following flags:
+
+- IDFC Performing Better or Equal to Market.
+- IDFC Delinquency Higher than Market.
+- No IDFC Portfolio Exposure.
+- Insufficient IDFC Risk Evidence.
+
+Where data permits, also calculate the comparison against OFFUS delinquency as a supporting risk indicator.
+
+Do not treat no IDFC portfolio exposure as zero IDFC delinquency.
+
+6.3 Combined Risk Categories
+
+Create mutually exclusive risk categories:
+
+- Favourable Risk:
+Low market risk and IDFC performing better than or equal to market.
+
+- Favourable Market – No IDFC Exposure:
+Low market risk with no existing IDFC portfolio.
+
+- Moderate Risk:
+Moderate market risk and IDFC performing better than or equal to market, or no IDFC exposure.
+
+- IDFC-Specific Risk:
+Low or Moderate market risk but IDFC delinquency is higher than market delinquency.
+
+- Market Risk:
+High relative market risk and no evidence of IDFC-specific underperformance.
+
+- Dual Risk:
+High relative market risk and IDFC delinquency is also higher than market delinquency.
+
+- Insufficient Risk Evidence:
+Risk cannot be reliably assessed because of low trade count, limited state reference population, missing delinquency data or unavailable portfolio history.
+
+Retain the individual risk flags in the backend even when a single final risk category is assigned.
+
+Flag all positive IDFC risk gaps, including small differences.
+
+Do not automatically interpret a marginal difference or low-volume observation as a confirmed underwriting problem.
+
+For the initial conservative business shortlist, route positive IDFC risk gaps to risk review.
+
+==================================================
+7. DELINQUENCY EXPOSURE AND EXCLUSION ANALYSIS
+==================================================
+
+7. DELINQUENCY AND COMBINED RISK ASSESSMENT
+
+Use 90+ DPD POS percentage as the primary risk indicator
+for both overall market and IDFC.
+
+Additionally, use 90–359 DPD as a separate indicator of
+serious delinquency excluding long-standing 360+ exposure.
+
+Do not include separate 360+ DPD columns in the final
+business summary.
+
+Calculate independently for Market and IDFC:
+
 - 90+ DPD POS %
-- 360+ DPD POS %
+- 90–359 DPD POS %
+- Unique PINs with 90+ DPD exposure
+- Unique PINs with 90–359 DPD exposure
+- IDFC vs Market 90+ DPD gap
+- IDFC vs Market 90–359 DPD gap
 
-Include five rows: IDFC, NBFC, HFC, PVT and Overall.
+Retain the existing state-wise relative risk classification
+based on Market 90+ DPD.
 
-**Calculation logic:**
-- Retain the existing eligible ticket-size filters of ₹50 lakh and above.
-- Use the June 2026 portfolio snapshot.
-- Aggregate origination across July 2025 to June 2026.
-- POS Share % = Lender POS / Overall Market POS.
-- Sanctioned Share % = Lender Sanctioned / Overall Market Sanctioned.
-- 90+ DPD POS % = 90+ Delinquent POS / Total Live POS.
-- 360+ DPD POS % = 360+ Delinquent POS / Total Live POS.
-- Calculate overall delinquency percentages using aggregated amounts, not averages of lender-level percentages.
-- Avoid double counting OFFUS, existing Overall rows and repeated market totals.
-- Use the overall eligible market without any branch distance or serviceability restrictions.
+Additionally flag pincodes where:
 
-Review the existing CSV structure and use the appropriate columns. Reconcile the output with the existing peer comparison results.
+1. Market relative risk is High.
+2. IDFC 90+ DPD exceeds Market 90+ DPD.
+3. IDFC 90–359 DPD exceeds Market 90–359 DPD.
+4. Both market and IDFC-specific risk are elevated.
+5. Significant 90–359 DPD exposure exists despite otherwise
+   favourable market penetration characteristics.
 
-Generate this as Table 1 in a new Business_Opportunity_Summary sheet. Do not modify any existing code, calculations or sheets. Provide a separate executable code block.
-=SUM($B$2:B2)/SUM($B$2:$B$7)
-=SUM($C$2:C2)/SUM($C$2:$C$7)
+Give additional attention to 90–359 DPD while assessing
+current portfolio stress.
+
+Exclude confirmed high-risk, IDFC-specific risk and
+dual-risk pincodes from the primary business opportunity
+shortlist pending review.
+
+Do not automatically exclude an entire pincode simply
+because it has one delinquent trade. Consider delinquency
+percentage, exposure and trade-count reliability.
+
+Quantify the number of affected pincodes, associated
+market POS, sanctioned amounts and percentage of market
+excluded due to risk.
+
+Do not double count 90–359 DPD and 90+ DPD exposure.
+
+Remove all separate 360+ DPD reporting columns from
+Table 3 and Table 4.
+
+==================================================
+8. RISK RELIABILITY
+==================================================
+
+Retain existing trade-count distributions, low sample-size flags and state sample reliability flags.
+
+Use the existing validated minimum trade-count criteria if already implemented.
+
+If the threshold is still pending, test minimum portfolio trade counts of 10, 20, 50 and 100.
+
+Use 20 market portfolio trades only as a clearly labelled provisional sensitivity scenario if no final threshold has been approved.
+
+Do not present this threshold as statistically validated or policy-approved.
+
+Assess IDFC-specific trade-count reliability separately from overall market trade-count reliability.
+
+Do not classify a pincode as safe merely because it has 0% DPD across very few trades.
+
+Do not assign an invented IDFC trade-count threshold. If an appropriate threshold has not yet been established, flag the limitation and show the relevant sensitivity results.
+
+==================================================
+9. COMPETITOR AND PEER DOMINANCE
+==================================================
+
+For each shortlisted customer pincode and each state, identify the dominant non-IDFC peer group using:
+
+- NBFC
+- HFC
+- PVT
+
+Calculate portfolio and origination dominance separately.
+
+At the state level calculate:
+
+- Dominant portfolio peer based on aggregated competitor POS.
+- Dominant origination peer based on aggregated competitor sanctioned amount.
+- Dominant peer portfolio market share.
+- Dominant peer origination market share.
+- Dominant peer pincode coverage percentage.
+
+Peer Coverage % =
+Unique shortlisted pincodes with positive exposure from that peer divided by total eligible shortlisted pincodes with corresponding market activity.
+
+Also calculate the peer having the widest geographical coverage.
+
+Do not assume the peer with the highest market share necessarily has the greatest geographical coverage.
+
+Do not count OFFUS again as an independent competitor when NBFC, HFC and PVT are already included.
+
+Where no competitor information is available, display N/A.
+
+==================================================
+10. DYNAMIC BUSINESS POTENTIAL
+==================================================
+
+Use the existing Dynamic_Penetration_Analysis output if available and validated.
+
+The 3.1% and 2.1% benchmarks must not be treated as maximum achievable penetration.
+
+A strong market with existing IDFC penetration above benchmark may still have further growth potential.
+
+Use the existing comparable-market P50, P75 and P90 target scenarios independently for portfolio and origination.
+
+Calculate at customer pincode level:
+
+Incremental POS Potential =
+MAX(0, Overall POS × Dynamic Portfolio Target Share
+– Existing IDFC POS).
+
+Incremental Sanction Potential =
+MAX(0, Overall Sanctioned Amount × Dynamic Origination
+Target Share – Existing IDFC Sanctioned Amount).
+
+Calculate the P50, P75 and P90 scenarios separately.
+
+Use the P75 scenario as the central illustrative business opportunity scenario only where the reference population is reliable and the dynamic methodology has been reviewed.
+
+Use P50 and P90 for sensitivity comparison.
+
+If dynamic targets are unavailable or unreliable, do not invent a target, silently replace it with the national benchmark or report unavailable potential as zero.
+
+Instead display N/A – Target Validation Pending.
+
+Calculate existing benchmark-based gaps separately in the backend for comparison.
+
+Aggregate incremental potential after calculating it individually at pincode level.
+
+Do not calculate business potential by multiplying one average target share by the entire state-level market.
+
+Keep incremental sanctioned business and incremental portfolio POS separate.
+
+Do not add POS potential and origination potential together.
+
+Use the term Annual Sanction Potential only if the origination observation period covers exactly 12 months.
+
+All incremental estimates must be clearly identified as indicative opportunities and not confirmed business forecasts.
+
+==================================================
+11. FINAL BUSINESS RECOMMENDATION LOGIC
+==================================================
+
+Create one mutually exclusive Final Business Recommendation column at the customer pincode level.
+
+Apply the following decision hierarchy so that one pincode is assigned to only one final recommendation category.
+
+First assess missing data and observed market activity.
+
+Then assess risk and reliability.
+
+Then assess serviceability distance.
+
+Finally assess market size, penetration and incremental potential.
+
+Retain all underlying reason flags for audit and additional analysis.
+
+Use the following categories:
+
+1. Insufficient Data:
+Missing or invalid underlying market data.
+
+2. No Observed Market:
+Overall POS and sanctioned amount both zero.
+
+3. Dual Risk Review:
+High relative market risk and elevated IDFC delinquency.
+
+4. IDFC-Specific Risk Review:
+IDFC delinquency higher than market with otherwise Low or Moderate market risk.
+
+5. Market Risk Review:
+High relative market risk.
+
+6. Insufficient Risk Evidence:
+Insufficient reliable observations or unavailable portfolio risk history.
+
+Apply confirmed risk comparisons only where the underlying observations are reliable. Retain observable risk warnings if reliability is inadequate.
+
+7. Beyond Recommended Serviceability:
+Distance above 15 km, where no higher-priority risk review applies.
+
+8. Portfolio Acquisition Review:
+Existing portfolio market but no recent origination, subject to market size and risk.
+
+9. Low Commercial Priority:
+Small or Medium relative origination market size, unless there is a separately justified exception.
+
+10. Selective Serviceability Expansion:
+Distance above 10 km and up to 15 km, Large or Very Large market, favourable risk and demonstrable growth scope.
+
+11. Conditional Expansion:
+Distance above 10 km and up to 15 km, Large or Very Large market, Moderate risk and demonstrable growth scope.
+
+12. New Penetration Opportunity:
+Within 10 km, Large or Very Large market, Low relative market risk, zero existing IDFC presence and demonstrable acquisition opportunity.
+
+13. Priority Growth:
+Within 10 km, Large or Very Large market, Low relative market risk, existing IDFC presence, below-benchmark penetration and favourable IDFC risk.
+
+14. Acquisition Improvement:
+Within 10 km, Large or Very Large market, above-benchmark portfolio share but below-benchmark origination share and favourable risk.
+
+15. Selective Growth:
+Within 10 km, Large or Very Large market, Moderate relative risk and favourable IDFC risk or no IDFC exposure.
+
+16. Further Market Deepening:
+Within 10 km, Large or Very Large market, favourable risk, above-benchmark origination penetration and reliable positive dynamic incremental business potential.
+
+17. Maintain Existing Position:
+Markets with satisfactory penetration and no demonstrable additional growth opportunity.
+
+18. Target Validation Pending:
+Otherwise eligible markets where further growth cannot be determined because dynamic target estimates are unavailable.
+
+Ensure no overlapping assignments.
+
+Retain an additional reason column explaining why each customer pincode has been assigned its recommendation.
+
+Examples of recommendation reasons:
+
+- Large market, low risk and below-benchmark penetration.
+- Large sanctioned market with zero IDFC presence.
+- Higher IDFC delinquency than market despite attractive market size.
+- Existing penetration above benchmark but dynamic growth opportunity remains.
+- Favourable market within the 10–15 km expansion band.
+- Insufficient portfolio observations for reliable risk assessment.
+
+==================================================
+12. TABLE 3 – STATE-WISE RISK-ADJUSTED MARKET
+AND PENETRATION OPPORTUNITY
+==================================================
+
+Create a consolidated state-wise table with ONE ROW PER STATE and a final Overall row.
+
+The purpose is to identify:
+
+- Which states have the highest commercial opportunity.
+- Where IDFC is underpenetrated despite substantial market size.
+- Where attractive markets have no IDFC presence.
+- Which states contain the greatest risk concerns.
+- Which competitor groups dominate those attractive markets.
+- How much market and incremental business can be considered.
+
+Include the following columns, organised under grouped headers:
+
+A. Geography and Coverage
+
+1. State
+2. Total Observed Market PINs
+3. Shortlisted Opportunity PINs
+4. Shortlisted Branch PIN Count
+5. Zero IDFC Presence PINs among shortlisted PINs
+6. Selective Expansion PINs within 10–15 km
+
+B. Shortlisted Market Size and Penetration
+
+7. Overall Market POS (₹ Cr)
+8. IDFC POS Share %
+9. Overall Market Sanctioned – 12 Months (₹ Cr)
+10. IDFC Sanctioned Share %
+11. Market Sanctioned Coverage %
+
+C. Risk Assessment
+
+12. Market 90+ DPD POS %
+13. IDFC 90+ DPD POS %
+14. IDFC vs Market DPD Gap in percentage points
+15. Risk Review PIN Count among total observed markets
+16. Insufficient Risk Evidence PIN Count
+
+D. Competitor Assessment
+
+17. Dominant Origination Peer
+18. Dominant Origination Peer Market Share %
+19. Peer with Highest PIN Coverage
+20. Highest Peer PIN Coverage %
+
+E. Business Potential
+
+21. Indicative Incremental Sanction Potential – P75 (₹ Cr)
+22. Contribution to Total Shortlisted Incremental Potential %
+
+Use the shortlisted pincode population for financial, penetration, risk-rate and competitor metrics.
+
+Use all observed state market pincodes for the total reference PIN count and risk review counts.
+
+Market Sanctioned Coverage % =
+Sanctioned market amount of shortlisted PINs divided by total observed sanctioned market amount in that state within the mapped 100 km universe.
+
+Also calculate the corresponding within-15-km market coverage in the backend for validation.
+
+Calculate all market shares and delinquency rates using aggregate numerators and denominators.
+
+Do not average individual pincode percentages.
+
+Sort states in descending order of reliable indicative incremental sanctioned business potential.
+
+If validated dynamic potential is not available, sort by shortlisted overall market sanctioned amount and clearly identify that ranking basis.
+
+Visually highlight the highest opportunity states and material risk observations.
+
+Do not invent any state ranking in advance.
+
+==================================================
+13. TABLE 4 – CONSOLIDATED BUSINESS OPPORTUNITY,
+RISK ASSESSMENT AND INCREMENTAL POTENTIAL
+==================================================
+
+Create ONE consolidated business recommendation table with the following grouped sections.
+
+SECTION A – Existing Branch Growth Opportunity
+(Within 10 km)
+
+- Priority Growth
+- New Penetration Opportunity
+- Acquisition Improvement
+- Further Market Deepening
+- Selective Growth
+- Subtotal – Existing Branch Growth
+
+SECTION B – Selective Serviceability Expansion
+(Above 10 km to 15 km)
+
+- Selective Serviceability Expansion
+- Conditional Expansion
+- Subtotal – Expansion Opportunity
+
+Add a clearly highlighted row:
+
+TOTAL SHORTLISTED BUSINESS OPPORTUNITY
+
+SECTION C – Portfolio and Monitoring Opportunities
+
+- Portfolio Acquisition Review
+- Maintain Existing Position
+- Target Validation Pending
+
+SECTION D – Risk Review and Excluded Markets
+
+- IDFC-Specific Risk Review
+- Market Risk Review
+- Dual Risk Review
+- Insufficient Risk Evidence
+- Low Commercial Priority
+- Beyond Recommended Serviceability
+- No Observed Market
+- Insufficient Data
+
+Add an Overall Mapped Universe row for reconciliation.
+
+Include the following columns:
+
+1. Business Recommendation
+2. Distance / Serviceability Category
+3. Unique Customer PIN Count
+4. Unique Branch PIN Count
+5. Market POS (₹ Cr)
+6. Market Sanctioned – 12 Months (₹ Cr)
+7. Existing IDFC Sanctioned (₹ Cr)
+8. IDFC POS Share %
+9. IDFC Sanctioned Share %
+10. Market 90+ DPD POS %
+11. IDFC 90+ DPD POS %
+12. Market PINs with 90+ DPD
+13. Market PINs with 90–359 DPD
+14. Market PINs with 360+ DPD
+15. IDFC PINs with 90+ DPD
+16. IDFC PINs with 90–359 DPD
+17. IDFC PINs with 360+ DPD
+18. Market POS Coverage %
+19. Market Sanctioned Coverage %
+20. Indicative Incremental Sanction Potential P50 (₹ Cr)
+21. Indicative Incremental Sanction Potential P75 (₹ Cr)
+22. Indicative Incremental Sanction Potential P90 (₹ Cr)
+
+Calculate all coverage percentages using the corresponding total mapped 100 km market as the reference denominator.
+
+Show separately the percentage of market POS and sanctioned amount captured by the total shortlisted opportunity.
+
+For recommendation rows excluded from the business pitch, display a dash or N/A in incremental business potential columns.
+
+Do not show excluded markets as zero potential unless mathematically established.
+
+Do not double count PINs, branches or market amounts across categories.
+
+Recalculate distinct branch PIN counts for subtotal and overall rows instead of summing category-level branch counts.
+
+Do not add overlapping delinquency PIN counts.
+
+==================================================
+14. EXECUTIVE HIGHLIGHTS
+==================================================
+
+Above the two tables, create a compact executive highlights section using actual calculated values.
+
+Do not create a third detailed table.
+
+Show the following major business indicators:
+
+- Total mapped customer PINs.
+- Total observed market PINs.
+- Total shortlisted opportunity PINs.
+- Unique branch PINs covering shortlisted opportunities.
+- Zero IDFC presence opportunity PINs.
+- Shortlisted market POS and percentage covered.
+- Shortlisted annual sanctioned market and percentage covered.
+- Indicative incremental sanctioned potential at P50/P75/P90.
+- Incremental opportunity within 10 km.
+- Incremental opportunity between 10 and 15 km.
+- Total risk-review PINs.
+- Total PINs with insufficient risk evidence.
+
+Generate five short, automatically calculated business observations below the tables.
+
+The observations should cover:
+
+1. Top three states contributing to shortlisted business potential and their combined contribution.
+
+2. Number of shortlisted PINs and branch PINs within 10 km, associated market size and indicative incremental business.
+
+3. Additional business opportunity from selective expansion between 10 and 15 km.
+
+4. Number of zero IDFC presence opportunity PINs and the competitor with maximum coverage across these locations.
+
+5. Number of locations requiring risk review due to high market risk, IDFC-specific underperformance or both.
+
+Use actual output values dynamically.
+
+Do not include fabricated numbers, unsupported interpretations or generic observations.
+
+==================================================
+15. EXCEL FORMATTING
+==================================================
+
+Create a clean, management-ready sheet.
+
+- Follow the existing workbook formatting and red header theme.
+- Use clear table titles and grouped column headers.
+- Use readable column widths and wrapped headers.
+- Format all financial figures in ₹ Cr with two decimal places.
+- Format counts using Indian comma formatting.
+- Format percentages to two decimal places.
+- Display benchmark and delinquency gaps in percentage points.
+- Highlight subtotal and total rows using bold formatting.
+- Use light green for favourable growth opportunities.
+- Use amber for moderate-risk and conditional opportunities.
+- Use light red for risk-review categories.
+- Use grey for insufficient data and deprioritised markets.
+- Add conditional formatting to highlight larger business potential.
+- Avoid unnecessary decorative formatting.
+- Keep the two tables vertically arranged with adequate spacing.
+- Ensure no truncated column headings or #### values.
+- Make the tables easy to copy into another workbook.
+- Use concise column names and group related measures together.
+- Add concise footnotes explaining denominators, observation period, risk eligibility and dynamic potential assumptions.
+
+Retain detailed supporting and intermediate calculations in the backend.
+
+==================================================
+16. FINAL VALIDATION AND IMPLEMENTATION
+==================================================
+
+Before saving the final output, validate the following:
+
+- One unique customer pincode in the analytical base.
+- No overlap across final recommendation categories.
+- Total recommendation PIN count reconciles with the mapped universe.
+- Portfolio POS reconciles with the existing portfolio summary.
+- Sanctioned amounts reconcile with the existing origination summary.
+- Table 3 shortlisted totals reconcile with Table 4 shortlisted totals.
+- Unique branch counts are calculated using countDistinct.
+- Weighted penetration and delinquency percentages are correctly calculated.
+- 90+ DPD exposure is not added again to its 360+ subset.
+- No double counting across distance bands.
+- Market coverage percentages use clearly defined denominators.
+- P50 potential ≤ P75 potential ≤ P90 potential wherever valid.
+- No negative incremental business potential.
+- No unsupported dynamic targets or missing values treated as zero.
+- No excluded risk locations included in the primary business pitch.
+- No portfolio POS potential added to sanctioned business potential.
+
+Print a concise validation report in the notebook showing original totals, revised totals, differences and pass/fail status.
+
+Provide the complete executable code block using the existing notebook framework and Excel generation libraries.
+
+Create the new sheet in a versioned copy of the existing output workbook so that the original workbook remains unchanged.
+
+Implement and generate the actual two consolidated tables. Do not only explain the proposed methodology.
+
+If any required metric cannot be generated from the available source data, identify the missing dependency explicitly and complete all remaining
+calculations
+
+
+17. TABLE 5 – TOP 20 AND BOTTOM 20 CUSTOMER PINCODES
+FOR BUSINESS PRIORITISATION
+
+Additionally, create one consolidated table in the same
+Business_Opportunity_Final sheet containing two clearly
+separated sections:
+
+A. Top 20 Customer Pincodes – Priority Business Opportunity.
+B. Bottom 20 Customer Pincodes – Deprioritisation and Risk Review.
+
+The objective is to provide the business team with exact
+geographical locations where IDFC should evaluate further
+penetration and where aggressive growth should be avoided
+or reviewed.
+
+Use the existing revised PincodeOpportunity dataframe,
+state-wise relative market size, relative risk, dynamic
+penetration analysis, serviceability distance and combined
+IDFC versus market risk assessment.
+
+Do not use any arbitrary composite opportunity score or
+unvalidated scoring weights.
+
+--------------------------------------------------
+17.1 TOP 20 PINCODE SELECTION
+--------------------------------------------------
+
+Select the strongest actionable business opportunities
+across all eligible states.
+
+Apply the following eligibility conditions:
+
+- Large or Very Large relative origination market size.
+- Meaningful observed sanctioned market.
+- Low relative market risk.
+- IDFC 90+ DPD lower than or equal to market 90+ DPD,
+  or no existing IDFC portfolio exposure.
+- No confirmed adverse IDFC 90–359 DPD risk flag.
+- Sufficient market and applicable IDFC risk evidence.
+- Distance within 10 km for primary growth.
+- Distance above 10 km and up to 15 km for selective
+  expansion.
+- Demonstrable incremental origination opportunity.
+
+Include the following business scenarios wherever
+eligible:
+
+1. Zero IDFC presence despite substantial market activity.
+2. Existing IDFC penetration below benchmark.
+3. Strong existing portfolio but weak recent origination.
+4. Further growth in already well-penetrated markets
+   where comparable-market performance supports an
+   additional opportunity.
+5. Selective expansion from 10 to 15 km.
+
+Rank eligible pincodes primarily by reliable incremental
+sanctioned business potential under the reviewed dynamic
+P75 scenario, in descending order.
+
+Use the following tie-breakers:
+
+- Higher absolute market sanctioned amount.
+- Lower market 90+ DPD.
+- Lower IDFC adverse delinquency gap.
+- Shorter serviceability distance.
+- Customer PIN for deterministic ordering.
+
+If dynamic potential is unavailable or not validated,
+rank eligible underpenetrated markets by absolute
+sanctioned market size and clearly label this as a
+provisional market-size-based ranking.
+
+Do not fabricate incremental business potential.
+
+Do not force the selection of 20 pincodes if fewer
+than 20 satisfy the eligibility requirements.
+
+--------------------------------------------------
+17.2 BOTTOM 20 PINCODE SELECTION
+--------------------------------------------------
+
+Identify customer pincodes requiring deprioritisation
+or risk review despite observed market activity.
+
+Do not simply select the 20 smallest markets or the
+20 pincodes having the lowest opportunity amount.
+
+The purpose is to identify commercially relevant
+locations where apparent market opportunity may be
+misleading because of risk or serviceability concerns.
+
+Consider the following adverse scenarios:
+
+1. High relative market risk.
+2. IDFC 90+ DPD significantly higher than market.
+3. Elevated IDFC 90–359 DPD compared with market.
+4. Both market and IDFC-specific risk concerns.
+5. Attractive market size but adverse portfolio quality.
+6. Low penetration combined with high delinquency.
+7. Large existing IDFC exposure with elevated delinquency.
+8. Markets beyond the recommended serviceability radius
+   where operational expansion requires separate review.
+
+Prioritise the risk-related cases in the following order:
+
+- Dual Risk Review.
+- IDFC-Specific Risk Review.
+- Market Risk Review.
+- Serviceability-related deprioritisation.
+
+Within each risk category, rank by:
+
+- IDFC 90+ delinquent POS in descending order.
+- IDFC versus market 90+ DPD gap.
+- IDFC 90–359 DPD gap.
+- Market 90+ DPD.
+- Absolute market exposure.
+
+For locations without IDFC exposure, use reliable
+market delinquency and market exposure.
+
+Keep serviceability-only exclusions clearly distinguished
+from credit-risk-related exclusions.
+
+Do not classify a pincode as high risk merely because
+it lies beyond 15 km.
+
+Do not include No Observed Market or Insufficient Data
+locations in the Bottom 20 merely to fill the table.
+
+Do not classify low trade-count observations as confirmed
+high-risk pincodes without adequate evidence.
+
+Exclude any overlap between Top 20 and Bottom 20.
+
+--------------------------------------------------
+17.3 TABLE 5 – OUTPUT COLUMNS
+--------------------------------------------------
+
+Create one presentation-ready table with the following
+columns for both Top 20 and Bottom 20.
+
+A. Geography
+
+1. National Rank
+2. State-wise Rank within the relevant shortlist universe
+3. Customer PIN
+4. Customer City
+5. District
+6. State
+7. Nearest Active LAP Branch PIN
+8. Nearest Branch City
+9. Distance (km)
+
+B. Market Opportunity
+
+10. Overall Portfolio Trades
+11. Overall Market POS (₹ Cr)
+12. Overall Market Sanctioned (₹ Cr)
+13. Relative Portfolio Market Size
+14. Relative Origination Market Size
+
+C. IDFC Penetration
+
+15. IDFC POS Share %
+16. IDFC Sanctioned Share %
+17. Opportunity Segment
+18. Zero IDFC Presence Flag
+
+D. Combined Risk Assessment
+
+19. Market 90+ DPD POS %
+20. IDFC 90+ DPD POS %
+21. IDFC versus Market 90+ DPD Gap (pp)
+22. Market 90–359 DPD POS %
+23. IDFC 90–359 DPD POS %
+24. Relative Market Risk
+25. Combined Risk Category
+26. Risk Reliability Flag
+
+E. Competition
+
+27. Dominant Origination Peer
+28. Dominant Origination Peer Share %
+29. Dominant Portfolio Peer
+30. Dominant Portfolio Peer Share %
+
+F. Business Potential
+
+31. Existing IDFC Sanctioned Amount (₹ Cr)
+32. Dynamic Target Sanction Share %
+33. Incremental Sanction Potential (₹ Cr)
+34. Final Business Recommendation
+35. Recommendation Reason
+
+Use a compact management display by grouping or hiding
+less important supporting columns while retaining them
+for detailed review.
+
+Prioritise geography, market size, IDFC penetration,
+delinquency, dominant competitor, incremental potential
+and recommendation in the visible output.
+
+Do not separately display 360+ DPD metrics.
+
+--------------------------------------------------
+17.4 TOP 20 AND BOTTOM 20 CONSOLIDATED FINDINGS
+--------------------------------------------------
+
+Add a compact subtotal below each section.
+
+For the Top 20 calculate:
+
+- Number of unique states represented.
+- Number of unique branches represented.
+- Total market POS.
+- Total sanctioned market.
+- Existing IDFC sanctioned business.
+- Weighted IDFC POS share.
+- Weighted IDFC sanctioned share.
+- Total indicative incremental sanctioned potential.
+- Number of zero IDFC presence pincodes.
+- Number of pincodes within 10 km.
+- Number of pincodes between 10 and 15 km.
+- Contribution of Top 20 to total shortlisted
+  incremental business potential.
+
+For the Bottom 20 calculate:
+
+- Total market POS.
+- Total sanctioned market.
+- Existing IDFC POS.
+- IDFC 90+ delinquent POS.
+- IDFC 90–359 delinquent POS.
+- Number of dual-risk locations.
+- Number of IDFC-specific risk locations.
+- Number of high market-risk locations.
+- Number of serviceability-only exclusions.
+
+Do not add 90–359 DPD exposure to 90+ DPD exposure
+because the former is already included in the latter.
+
+Do not include Bottom 20 locations in the recommended
+business pitch.
+
+==================================================
+18. TWO BUSINESS CASE STUDIES
+==================================================
+
+Below Table 5, generate TWO individual customer-pincode
+case studies using actual records from the final analysis.
+
+These case studies should explain how the analysis can
+be used for practical business decision-making.
+
+Do not use dummy data or hardcoded customer pincodes.
+
+--------------------------------------------------
+CASE STUDY 1 – HIGH-POTENTIAL MARKET WITH LOW IDFC
+PENETRATION
+--------------------------------------------------
+
+Select one of the strongest eligible opportunities from
+the Top 20, preferably satisfying:
+
+- Large or Very Large market.
+- Substantial sanctioned business.
+- Zero or below-benchmark IDFC penetration.
+- Within 10 km of an existing active LAP branch.
+- Low relative market delinquency.
+- Favourable IDFC risk or no existing exposure.
+- Meaningful competitor presence.
+- Reliable incremental business potential.
+
+Show the following actual information:
+
+- Customer PIN, city, district and state.
+- Nearest branch PIN and distance.
+- Market POS and sanctioned amount.
+- Market portfolio and origination trades.
+- IDFC POS and sanctioned amount.
+- IDFC portfolio and origination share.
+- State-wise relative market size.
+- Market and IDFC 90+ DPD.
+- Market and IDFC 90–359 DPD.
+- Dominant competitor and market share.
+- Comparable market penetration target.
+- Indicative incremental sanctioned potential.
+
+Generate a short business interpretation explaining:
+
+1. Why this market is attractive.
+2. How much market activity exists despite limited
+   IDFC presence.
+3. Which competitor is capturing recent business.
+4. Whether the existing branch can potentially serve
+   this location based on the distance analysis.
+5. How much indicative incremental business can be
+   explored.
+6. Recommended business action.
+
+Suggested action types include branch-level sourcing
+improvement, channel evaluation, competitor acquisition
+assessment and targeted LAP business development.
+
+Do not assume operational feasibility without validation.
+
+--------------------------------------------------
+CASE STUDY 2 – ATTRACTIVE MARKET BUT ELEVATED RISK
+OR SERVICEABILITY CONCERN
+--------------------------------------------------
+
+Select a commercially meaningful pincode from the
+Bottom 20.
+
+Prefer a location with:
+
+- Large or Very Large market size.
+- Meaningful potential lending activity.
+- High relative market delinquency or IDFC
+  underperformance.
+- Elevated 90–359 DPD exposure.
+- Reliable portfolio trade counts.
+- Existing IDFC exposure wherever possible.
+
+Prefer a location close to an existing branch if it
+demonstrates that proximity and market size alone do
+not justify aggressive growth.
+
+If a suitable risk-related example is unavailable,
+select a commercially attractive location beyond the
+recommended 15 km serviceability radius and explain
+the operational constraint separately.
+
+Show the same core metrics as Case Study 1.
+
+Additionally show:
+
+- Existing IDFC delinquent POS.
+- IDFC versus Market 90+ DPD gap.
+- IDFC versus Market 90–359 DPD gap.
+- Combined risk classification.
+- Reason for exclusion from immediate growth.
+
+Generate a short business interpretation explaining:
+
+1. Why this market initially appears attractive.
+2. What specific delinquency or serviceability concern
+   changes the recommendation.
+3. Whether the concern is market-wide, IDFC-specific
+   or both.
+4. Why immediate aggressive penetration should be
+   deprioritised pending review.
+5. What further investigation is recommended.
+
+Suggested investigation areas include portfolio
+quality, sourcing channels, collections performance,
+underwriting practices and customer concentration.
+
+Do not assume the cause of delinquency without evidence.
+
+==================================================
+19. CASE STUDY PRESENTATION FORMAT
+==================================================
+
+Present the two case studies side by side in a compact
+comparison format below the Top 20 and Bottom 20 table.
+
+Use actual dynamically selected pincode records.
+
+Use the following comparison structure:
+
+Parameter | Case Study 1 – Growth Opportunity |
+Case Study 2 – Risk Review
+
+Include geography, serviceability, market size,
+penetration, competition, risk, incremental potential
+and recommended action.
+
+Use green highlighting for favourable observations
+and red or amber for risk concerns.
+
+Add a concise concluding observation below both cases
+explaining why similar market opportunities may require
+different business strategies based on portfolio
+quality and serviceability.
+
+==================================================
+20. FINAL OUTPUT REQUIREMENT
+==================================================
+
+The new Business_Opportunity_Final sheet should now
+contain:
+
+- Executive KPI highlights.
+- Table 3 – State-wise Risk-Adjusted Opportunity.
+- Table 4 – Consolidated Business Opportunity and Risk.
+- Table 5 – Top 20 and Bottom 20 Customer Pincodes.
+- Two actual pincode-level business case studies.
+- Five concise, dynamically calculated business insights.
+
+Ensure the Top 20 is a subset of the shortlisted
+opportunities in Table 4.
+
+Ensure the Bottom 20 is a subset of the relevant
+risk-review and deprioritised categories in Table 4.
+
+Reconcile all amounts and classifications across
+Tables 3, 4 and 5.
+
+Do not modify existing analytical sheets.
+
+Keep the output presentation-ready for senior
+management and business stakeholders.
